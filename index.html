@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Buscar Endereço no Mapa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- CSS do Leaflet (mapa) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Localizador de Endereço</h1>
+
+    <label for="endereco" class="label">
+      Digite o endereço:
+    </label>
+
+    <div class="input-row">
+      <input
+        id="endereco"
+        type="text"
+        placeholder="Ex.: . RUA LINDOLFO COLLOR, 835 CENTRO SÃO LEOPOLDO"
+        autocomplete="street-address"
+      />
+      <button id="btnBuscar" class="btn">Buscar</button>
+    </div>
+
+    <p class="ajuda">
+      Após buscar, um mapa será aberto para confirmar o local. Ajuste o marcador se quiser!
+    </p>
+
+    <div id="resultado" class="resultado" aria-live="polite"></div>
+  </main>
+
+  <!-- Modal com o mapa -->
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modalTitulo">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 id="modalTitulo">Confirme o endereço no mapa</h2>
+        <button id="btnFechar" class="btn btn-outline" aria-label="Fechar">✕</button>
+      </header>
+
+      <div id="map" class="map"></div>
+
+      <footer class="modal-footer">
+        <button id="btnConfirmar" class="btn btn-primary">Confirmar Endereço</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- JS do Leaflet -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
